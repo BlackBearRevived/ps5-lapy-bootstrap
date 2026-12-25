@@ -84,8 +84,13 @@ test homebrew implements the temporary result-file handshake. Run only one
 Lapy daemon at a time.
 
 The daemon reports every stage over `ps5log/1`. A successful request needs
-`credentials_applied`, `roots_committed`, `donor_balance expected_two=1`, and
-`request_result stage=complete error=0`. In the one-request validation mode it
+`credentials_applied`, `roots_committed`, and
+`request_result stage=complete error=0`. `donor_balance expected_two=0` does
+not stop it: the root counts are system wide, and on FW 6.02 the baseline
+sample was once one higher than the samples before and after it, which held a
+good title for good. The line logs both samples. A real missing reference
+would show the same value and is no longer stopped here, so look at the counts
+when a console misbehaves after that title exits. In the one-request validation mode it
 also waits for the title to close and for the root vnode counts to return to
 the pre-request baseline, then reports `root_balanced=1`. The resident service
 does not wait for title exit; long-running homebrews can keep playing while

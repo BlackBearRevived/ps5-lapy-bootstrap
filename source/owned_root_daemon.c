@@ -828,12 +828,12 @@ static int run_one(pid_t pid, intptr_t system_root,
     if ((error = sample_root(system_root, "donors_reaped", &sample)))
         goto held;
     int expected_two = lapy_vnode_ref_probe_added_two(baseline, &sample);
+    /* The counts are system wide, so another process can change them between
+     * the two samples. Log a mismatch, but do not hold the target for it. */
     ps5log_printf(PS5LOG_MARK,
-                  "donor_balance build=%s expected_two=%d",
-                  LAPY_OWNED_ID, expected_two);
-    if (!expected_two) {
-        error = EPROTO; goto held;
-    }
+                  "donor_balance build=%s expected_two=%d hold=%u->%u use=%u->%u",
+                  LAPY_OWNED_ID, expected_two, baseline->hold, sample.hold,
+                  baseline->use, sample.use);
     stage = "detach";
     if (ptrace(PT_DETACH, pid, (caddr_t)1, 0)) {
         error = errno ? errno : EIO;

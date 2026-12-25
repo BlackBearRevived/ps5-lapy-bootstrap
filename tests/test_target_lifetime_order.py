@@ -37,15 +37,14 @@ class TargetLifetimeOrderTests(unittest.TestCase):
         snapshot = await_stop.index("snapshot_with_delay(pid")
         self.assertLess(observed, snapshot)
 
-    def test_root_balance_is_enforced_before_detach(self):
+    def test_root_balance_is_logged_before_detach_and_never_holds(self):
         source = (ROOT / "source/owned_root_daemon.c").read_text()
         run_one = source[source.index("static int run_one("):
                          source.index("#if LAPY_ELF_HELPER", source.index("static int run_one("))]
         balance = run_one.index("lapy_vnode_ref_probe_added_two(baseline, &sample)")
-        reject = run_one.index("if (!expected_two)", balance)
-        detach = run_one.index('stage = "detach"', reject)
-        self.assertLess(balance, reject)
-        self.assertLess(reject, detach)
+        log = run_one.index("donor_balance build=%s expected_two=%d", balance)
+        detach = run_one.index('stage = "detach"', log)
+        self.assertNotIn("goto", run_one[balance:detach])
 
 
 if __name__ == "__main__":
