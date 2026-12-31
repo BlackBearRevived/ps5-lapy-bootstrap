@@ -11,7 +11,7 @@
 // the offsets:: symbols from here and skips the vanilla offsets.cpp.o that
 // would otherwise be pulled from libhijacker.a.
 //
-// Covers every fw the SDK knows about (3.00 -> 12.00 via kstuff). On an
+// Uses the firmware table from the selected SDK (pinned in deps.json). On an
 // unknown fw the SDK returns 0 and libhijacker fails cleanly with NULL
 // attach — same graceful failure as the old 9.40-hardcoded path on wrong fw.
 

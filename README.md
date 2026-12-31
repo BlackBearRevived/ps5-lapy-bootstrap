@@ -55,13 +55,21 @@ fork does not silently fall back to the legacy kernel writes.
 
 ## Build and run
 
-Use a PS5 payload SDK and a `ps5log/1` client alongside this checkout:
+The default SDK is pinned to [PS5 Payload SDK v0.50](https://github.com/ps5-payload-dev/sdk/releases/tag/v0.50).
+The SDK and `ps5log/1` header are pinned in `deps.json`, using the same
+manifest and `tools/deps.py` workflow as ProsperoLight. Fetch and verify them,
+then build on Linux or WSL:
 
 ```sh
-PS5_PAYLOAD_SDK=/path/to/ps5-payload-sdk make check
-PS5_PAYLOAD_SDK=/path/to/ps5-payload-sdk make owned-service
+make deps
+python3 tools/deps.py verify
+make check
+make owned-service
 ```
 
+Set `PS5_PAYLOAD_SDK=/path/to/sdk` to override the default SDK.
+Set `LOGGING_CLIENT=/path/to/client` to override the logging header directory.
+SDK offset coverage does not establish console validation on additional firmware.
 The ELF is `build/owned_root_daemon-service/lapy-root-daemon.elf`.
 Load it once via an ELF loader; it stays resident and watches `PPSA*` requests.
 For a bounded diagnostic build, pass `--service --max-requests N` to

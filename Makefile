@@ -2,13 +2,21 @@
 # title credential clone before each elevation request.
 PYTHON ?= python3
 HOST_CC ?= cc
-LOGGING_CLIENT ?= ../logging_server/client
+LOGGING_CLIENT ?= $(CURDIR)/.deps/lapy-ps5log
 TARGET_TITLE ?= PPSA99995
+PS5_PAYLOAD_SDK ?= $(shell $(PYTHON) tools/deps.py path ps5-payload-sdk)
 export PS5_PAYLOAD_SDK
 export PS5_CXXRT
 
 .PHONY: all owned-service owned-one-shot owned-helper legacy check check-native native-components
 all: owned-service
+
+.PHONY: sdk deps
+sdk:
+	$(PYTHON) tools/deps.py fetch ps5-payload-sdk
+
+deps:
+	$(PYTHON) tools/deps.py fetch --group native
 
 owned-service:
 	test -n "$(PS5_PAYLOAD_SDK)"
